@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wine Quality Result</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(-45deg,#4b0000,#8b0000,#c21807,#5a0000);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+overflow:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* floating particles */
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(rgba(255,255,255,0.15) 2px, transparent 2px);
+background-size:40px 40px;
+animation:moveParticles 20s linear infinite;
+}
+
+@keyframes moveParticles{
+from{transform:translateY(0);}
+to{transform:translateY(-200px);}
+}
+
+.container{
+width:520px;
+max-width:90%;
+padding:45px;
+border-radius:22px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+box-shadow:0 15px 50px rgba(0,0,0,0.5);
+text-align:center;
+animation:fade 1s ease;
+position:relative;
+z-index:1;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+margin-bottom:25px;
+font-size:32px;
+letter-spacing:1px;
+}
+
+/* wine icon */
+
+.icon{
+font-size:70px;
+margin-bottom:15px;
+color:#ffd700;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* result badge */
+
+.result{
+font-size:26px;
+padding:25px;
+border-radius:14px;
+background:rgba(255,255,255,0.18);
+margin-top:10px;
+font-weight:bold;
+letter-spacing:1px;
+box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+/* highlight number */
+
+.result span{
+font-size:36px;
+color:#ffd700;
+}
+
+/* button */
+
+button{
+margin-top:30px;
+padding:14px 30px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff4b2b,#ff416c);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🍷 AI Wine Quality Prediction</h1>
+
+{% if pred %}
+
+<div class="icon">
+<i class="fa-solid fa-wine-glass"></i>
+</div>
+
+<div class="result">
+Wine Quality Score<br>
+<span>{{ pred }}</span>
+</div>
+
+{% endif %}
+
+<a href="/">
+<button><i class="fa-solid fa-rotate"></i> Predict Another Wine</button>
+</a>
+
+</div>
+
+</body>
+</html>
